@@ -10,65 +10,49 @@ RiwiShop/
 ├── 📄 .gitignore                       # Archivos ignorados por Git
 │
 ├── 📂 src/
-│   ├── 📂 main/
-│   │   ├── 📂 java/
-│   │   │   └── 📂 com/
-│   │   │       └── 📂 codeup/
-│   │   │           └── 📂 mitienda/
-│   │   │               │
-│   │   │               ├── 📄 MiTienda.java
-│   │   │               │   └── Clase principal con menú JOptionPane
-│   │   │               │
-│   │   │               ├── 📂 modelo/
-│   │   │               │   └── 📄 Producto.java
-│   │   │               │       └── Clase de dominio (id, nombre, precio, stock)
-│   │   │               │
-│   │   │               ├── 📂 interfaces/
-│   │   │               │   ├── 📄 Repositorio.java
-│   │   │               │   │   └── Interface genérica CRUD<T>
-│   │   │               │   └── 📄 ServicioInventario.java
-│   │   │               │       └── Interface de servicios de negocio
-│   │   │               │
-│   │   │               ├── 📂 repositorio/
-│   │   │               │   └── 📄 ProductoRepositorio.java
-│   │   │               │       └── Implementación JDBC del repositorio
-│   │   │               │
-│   │   │               ├── 📂 servicio/
-│   │   │               │   └── 📄 ServicioInventarioImpl.java
-│   │   │               │       └── Lógica de negocio e implementación
-│   │   │               │
-│   │   │               └── 📂 config/
-│   │   │                   └── 📄 ConnectionFactory.java
-│   │   │                       └── Factory para conexiones JDBC
-│   │   │
-│   │   └── 📂 resources/
-│   │       └── 📄 db.properties
-│   │           └── Configuración de base de datos
-│   │
-│   └── 📂 test/
-│       └── 📂 java/
-│           └── 📂 com/
-│               └── 📂 codeup/
-│                   └── 📂 mitienda/
-│                       └── 📄 (Tests unitarios - opcional)
-│
-├── 📂 database/
-│   ├── 📄 schema.sql                   # Script de creación de BD
-│   ├── 📄 datos_prueba.sql             # Datos de prueba adicionales
-│   └── 📄 consultas_utiles.sql         # Queries de verificación
-│
-├── 📂 lib/                             # Librerías externas (si no usas Maven)
-│   └── 📄 mysql-connector-j-8.2.0.jar
-│
-├── 📂 docs/
-│   ├── 📄 HISTORIA_USUARIO.md          # Documento HU original
-│   ├── 📄 DIAGRAMAS.md                 # Diagramas UML
-│   └── 📄 MANUAL_USUARIO.pdf           # Manual de usuario
-│
-└── 📂 target/                          # Generado por Maven (ignorar en Git)
-    ├── 📂 classes/
-    ├── 📂 generated-sources/
-    └── 📄 riwishop-jdbc-1.0.0.jar
+   ├── 📂 main/
+   │   ├── 📂 java/
+   │   │   └── 📂 com/
+   │   │       └── 📂 codeup/
+   │   │           └── 📂 mitienda/
+   │   │               │
+   │   │               ├── 📄 MiTienda.java
+   │   │               │   └── Clase principal con menú JOptionPane
+   │   │               │
+   │   │               ├── 📂 modelo/
+   │   │               │   └── 📄 Producto.java
+   │   │               │       └── Clase de dominio (id, nombre, precio, stock)
+   │   │               │
+   │   │               ├── 📂 interfaces/
+   │   │               │   ├── 📄 Repositorio.java
+   │   │               │   │   └── Interface genérica CRUD<T>
+   │   │               │   └── 📄 ServicioInventario.java
+   │   │               │       └── Interface de servicios de negocio
+   │   │               │
+   │   │               ├── 📂 repositorio/
+   │   │               │   └── 📄 ProductoRepositorio.java
+   │   │               │       └── Implementación JDBC del repositorio
+   │   │               │
+   │   │               ├── 📂 servicio/
+   │   │               │   └── 📄 ServicioInventarioImpl.java
+   │   │               │       └── Lógica de negocio e implementación
+   │   │               │
+   │   │               └── 📂 config/
+   │   │                   └── 📄 ConnectionFactory.java
+   │   │                       └── Factory para conexiones JDBC
+   │   │
+   │   └── 📂 resources/
+   │       └── 📄 application.properties
+   │           └── Configuración de base de datos
+   │
+   └── 📂 test/
+       └── 📂 java/
+           └── 📂 com/
+               └── 📂 codeup/
+                  └── 📂 mitienda/
+                       └── 📄 (Tests unitarios - opcional)
+
+
 ```
 
 ## 📦 Contenido de Cada Archivo
