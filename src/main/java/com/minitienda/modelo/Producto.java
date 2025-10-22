@@ -1,5 +1,9 @@
 package com.minitienda.modelo;
 
+/**
+ * Clase de dominio que representa un producto en el inventario
+ * Capa de Dominio (Domain)
+ */
 public class Producto {
     private int id;
     private String nombre;

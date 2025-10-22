@@ -7,36 +7,61 @@ import java.sql.DriverManager;
 import java.sql.SQLException;
 import java.util.Properties;
 
+/**
+ * Factory para crear conexiones a la base de datos
+ * Lee la configuración desde application.properties
+ * Patrón Singleton para gestión centralizada de conexiones
+ */
 public class ConnectionFactory {
-    private static Properties props = new Properties();
-
+    
+    private static Properties properties = new Properties();
+    
+    // Bloque estático para cargar propiedades al inicio
     static {
         try (InputStream input = ConnectionFactory.class
                 .getClassLoader()
-                .getResourceAsStream("db.properties")) {
+                .getResourceAsStream("application.properties")) {
+            
             if (input == null) {
-                System.out.println("No se encontró db.properties, usando valores por defecto");
-                props.setProperty("db.url", "jdbc:mysql://localhost:3306/riwishop");
-                props.setProperty("db.user", "root");
-                props.setProperty("db.password", "");
-                props.setProperty("db.driver", "com.mysql.cj.jdbc.Driver");
+                System.err.println("No se encontró application.properties");
             } else {
-                props.load(input);
+                properties.load(input);
             }
-
-            // Cargar el driver
-            Class.forName(props.getProperty("db.driver"));
-
-        } catch (IOException | ClassNotFoundException e) {
-            throw new RuntimeException("Error al cargar configuración de base de datos", e);
+        } catch (IOException e) {
+            System.err.println("Error al cargar application.properties: " + e.getMessage());
         }
     }
-
+    
+    /**
+     * Obtiene una conexión a la base de datos
+     * @return Connection activa
+     * @throws SQLException si no puede conectar
+     */
     public static Connection getConnection() throws SQLException {
-        return DriverManager.getConnection(
-                props.getProperty("db.url"),
-                props.getProperty("db.user"),
-                props.getProperty("db.password")
-        );
+        String url = properties.getProperty("db.url");
+        String user = properties.getProperty("db.user");
+        String password = properties.getProperty("db.password");
+        String driver = properties.getProperty("db.driver");
+        
+        try {
+            // Cargar el driver JDBC
+            Class.forName(driver);
+        } catch (ClassNotFoundException e) {
+            throw new SQLException("Driver JDBC no encontrado: " + driver, e);
+        }
+        
+        return DriverManager.getConnection(url, user, password);
+    }
+    
+    /**
+     * Método para verificar la conexión (útil para pruebas)
+     */
+    public static boolean verificarConexion() {
+        try (Connection conn = getConnection()) {
+            return conn != null && !conn.isClosed();
+        } catch (SQLException e) {
+            System.err.println("Error al verificar conexión: " + e.getMessage());
+            return false;
+        }
     }
 }
